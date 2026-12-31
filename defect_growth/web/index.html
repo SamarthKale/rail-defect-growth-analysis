@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rail defect growth analysis</title><link rel="stylesheet" href="style.css"><link rel="icon" href="icon.svg">
+</head>
+<body>
+<header>
+  <h1>Rail defect growth</h1>
+  <nav aria-label="Screens">
+    <a href="#defects">Recorded defects</a><a href="#spots">Spots to check</a><a href="#lineup">Line-up</a><a href="#accuracy">Accuracy test</a><a href="#recordings">Recordings</a>
+  </nav>
+</header>
+<p id="notice" role="status"></p>
+<main>
+<section id="s-defects">
+  <div class="top"><div><h2 id="dh"></h2><p class="lead" id="dl"></p></div>
+    <div class="tools"><label>Defect level <span class="num"><input id="level" type="number" min="20" max="100" step="1"> %</span></label><button class="printer">Print list</button><a class="button" href="/api/defects.csv" download>Save as CSV</a></div></div>
+  <div id="dtable"></div>
+</section>
+<section id="s-spots">
+  <div class="top">
+    <div><h2 id="headline"></h2><p id="sub"></p></div>
+    <div class="tools">
+      <label>List length <select id="length"><option>10</option><option selected>25</option><option>50</option><option>100</option></select></label>
+      <label>Show <select id="show"><option value="">All</option><option>Growing</option><option>Steady</option><option>New</option><option>Not enough data</option></select></label>
+      <button class="printer">Print list</button><a class="button" id="csv" download>Save as CSV</a>
+    </div>
+  </div>
+  <div id="track" role="group" aria-label="Listed spots along the track"></div>
+  <div class="split">
+    <table id="list"><thead><tr><th>No.</th><th>Place</th><th>Probe</th><th class="runs">Echo on each run</th><th>Echo is</th><th>Priority</th><th class="p">Flaw</th><th class="p">Harmless</th><th class="p">Could not check</th></tr></thead><tbody></tbody></table>
+    <aside id="detail" aria-live="polite"></aside>
+  </div>
+</section>
+<section id="s-lineup"><h2 id="lh"></h2><p class="lead">Position drifts between runs, so the program uses welds as fixed points. Each weld is then hidden in turn and its place predicted from its neighbours, to see how well the runs really line up.</p><div id="lchart"></div><h3>Runs in this set</h3><div id="lruns"></div></section>
+<section id="s-accuracy"><h2 id="ah"></h2><p class="lead" id="al"></p><div class="pick"><label>Track conditions <select id="cond"></select></label><label>List length <select id="alen"></select></label></div><div id="achart"></div><h3>Every condition tried</h3><div id="atable"></div></section>
+<section id="s-recordings"><h2>Load recordings</h2>
+  <p class="lead">Choose one CSV file for each run of the same track. Files are read on this computer and are never sent anywhere.</p>
+  <div class="load"><label class="button strong" for="files">Choose files</label><input type="file" id="files" accept=".csv,text/csv" multiple><button id="demo">Use the simulated section</button></div>
+  <h3>What a file looks like</h3>
+<pre># date=2026-03-12
+# gmt=24
+block,chainage_m,kind,rail,probe,depth_mm,echo_pct
+1,1204.318,weld,,,,61.0
+1,1216.660,echo,RH,70C-F,14.2,43.0</pre>
+  <p class="lead">This is the program’s own simple format. Reading the testers’ original files comes next, and needs sample files from Railways.</p></section>
+</main>
+<script src="app.js"></script>
+</body></html>
