@@ -82,4 +82,4 @@ The 25 checks include one that builds 60 simulated sections and confirms no reco
 
 ## Credits
 
-By [Samarth Kale](https://github.com/SamarthKale), for the Indian Railways RailTech challenge IC0000000177, with code written using an AI assistant (Claude). The Anek typeface is by Ek Type, under the SIL Open Font License.
+By [Samarth Kale](https://github.com/SamarthKale), for the Indian Railways RailTech challenge IC0000000177
